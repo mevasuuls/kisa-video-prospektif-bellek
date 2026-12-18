@@ -39,3 +39,10 @@ Aşağıdaki ekran görüntüsü, altı test senaryosunun Pytest aracılığıyl
 
 ![Pytest test sonuçları](test-sonuclari.png)
 
+## 6. GitHub Actions ile Otomatik Test Kanıtı
+
+Testler GitHub Actions aracılığıyla bulut ortamında da çalıştırılmıştır.
+
+Otomatik test sonucunda altı test senaryosunun tamamı başarılı olmuştur.
+
+![GitHub Actions test sonuçları](github-actions-sonuclari.png)

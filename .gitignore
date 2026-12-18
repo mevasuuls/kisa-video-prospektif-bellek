@@ -1,4 +1,8 @@
+# Raw dataset
 data/raw/*
+!data/raw/README.md
+
+# ZIP archives
 *.zip
 
 # Python cache files
@@ -15,7 +19,3 @@ venv/
 
 # Jupyter temporary files
 .ipynb_checkpoints/
-
-# Raw dataset and downloaded archives
-data/raw/*
-*.zip
