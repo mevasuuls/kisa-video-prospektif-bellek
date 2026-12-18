@@ -18,47 +18,86 @@ import pandas as pd
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
 import matplotlib.pyplot as plt
-
-
 GROUP_ORDER = ["rest", "tiktok", "youtube", "twitter"]
 
+REQUIRED_COLUMNS = {
+    "folder_id",
+    "task",
+    "interrupt",
+    "measure",
+    "accuracy"
+}
 
-def main():
-    default_path = Path("data/raw/data/acc.csv")
-    csv_path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_path
+
+def load_data(csv_path):
+    csv_path = Path(csv_path)
 
     if not csv_path.exists():
-        raise FileNotFoundError(
-            f"Dosya bulunamadı: {csv_path}\n"
-            "acc.csv dosyasını data/raw/ klasörüne koyun veya dosya yolunu argüman olarak verin."
-        )
+        raise FileNotFoundError(f"Dosya bulunamadı: {csv_path}")
 
     df = pd.read_csv(csv_path)
-    required = {"folder_id", "task", "interrupt", "measure", "accuracy"}
-    missing = required - set(df.columns)
-    if missing:
-        raise ValueError(f"CSV dosyasında eksik sütun(lar): {sorted(missing)}")
 
-    # Yalnızca Prospective Memory (PM) satırları.
-    pm = df[df["task"].astype(str).str.upper().eq("PM")].copy()
+    missing = REQUIRED_COLUMNS - set(df.columns)
+
+    if missing:
+        raise ValueError(
+            f"CSV dosyasında eksik sütun(lar): {sorted(missing)}"
+        )
+
+    return df
+
+
+def prepare_pm_data(df):
+    pm = df[
+        df["task"].astype(str).str.upper().eq("PM")
+    ].copy()
+
     pm["interrupt"] = pm["interrupt"].astype(str).str.lower()
     pm["measure"] = pm["measure"].astype(str).str.lower()
     pm["accuracy"] = pd.to_numeric(pm["accuracy"], errors="coerce")
-    pm = pm.dropna(subset=["folder_id", "interrupt", "measure", "accuracy"])
 
-    # Her katılımcı ve koşul için ön/son test değerlerini eşleştir.
+    pm = pm.dropna(
+        subset=["folder_id", "interrupt", "measure", "accuracy"]
+    )
+
+    return pm
+
+
+def pair_pre_post(pm):
     wide = pm.pivot_table(
         index=["folder_id", "interrupt"],
         columns="measure",
         values="accuracy",
-        aggfunc="mean",
+        aggfunc="mean"
     )
 
     if not {"pre", "post"}.issubset(wide.columns):
-        raise ValueError("PM verisinde hem 'pre' hem de 'post' ölçümü bulunmalı.")
+        raise ValueError(
+            "PM verisinde hem 'pre' hem de 'post' ölçümü bulunmalı."
+        )
 
-    paired = wide.dropna(subset=["pre", "post"]).reset_index()
+    paired = wide.dropna(
+        subset=["pre", "post"]
+    ).reset_index()
+
     paired["change"] = paired["post"] - paired["pre"]
+
+    return paired
+
+
+def main():
+    default_path = Path("data/raw/data/acc.csv")
+
+    csv_path = (
+        Path(sys.argv[1])
+        if len(sys.argv) > 1
+        else default_path
+    )
+
+    df = load_data(csv_path)
+    pm = prepare_pm_data(df)
+    paired = pair_pre_post(pm)
+
 
     print("\n=== PM VERİSİ ===")
     print(f"Katılımcı sayısı: {paired['folder_id'].nunique()}")

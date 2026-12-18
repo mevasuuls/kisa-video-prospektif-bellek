@@ -1,0 +1,21 @@
+data/raw/*
+*.zip
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Pytest cache
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Raw dataset and downloaded archives
+data/raw/*
+*.zip
