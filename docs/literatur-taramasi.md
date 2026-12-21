@@ -56,10 +56,33 @@ Mevcut araştırma, Chiossi ve arkadaşlarının deney verilerinin ikincil anali
 
 Bu yönüyle çalışma, kısa video akışına maruz kalma ile prospektif bellek performansı arasındaki ilişkiyi mevcut deney verileri üzerinden istatistiksel olarak incelemeyi amaçlamaktadır.
 
+
 ## Kaynakça
 
-1. Chiossi, F., Haliburton, L., Ou, C., Butz, A., & Schmidt, A. (2023). Short-Form Videos Degrade Our Capacity to Retain Intentions: Effect of Context Switching On Prospective Memory. *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems*. https://doi.org/10.1145/3544548.3580778
+### 1. Chiossi et al. (2023)
 
-2. Matos, P., Pereira, D. R., Albuquerque, P. B., & Santos, F. H. (2020). How Does Performing Demanding Activities Influence Prospective Memory? A Systematic Review. *Advances in Cognitive Psychology, 16*(3), 268–290. https://doi.org/10.5709/acp-0302-0
+Chiossi, F., Haliburton, L., Ou, C., Butz, A., & Schmidt, A. (2023). Short-Form Videos Degrade Our Capacity to Retain Intentions: Effect of Context Switching On Prospective Memory. *Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems*.
 
-3. Zhai, K., Guo, Y., & Wang, L. (2026). The Influence of Short-Video Usage on Prospective Memory Under Different Cue Type Conditions. *Behavioral Sciences, 16*(6), 904. https://doi.org/10.3390/bs16060904
+- DOI: https://doi.org/10.1145/3544548.3580778
+- Tam metin: https://dl.acm.org/doi/full/10.1145/3544548.3580778
+
+### 2. Matos et al. (2020)
+
+Matos, P., Pereira, D. R., Albuquerque, P. B., & Santos, F. H. (2020). How Does Performing Demanding Activities Influence Prospective Memory? A Systematic Review. *Advances in Cognitive Psychology, 16*(3), 268–290.
+
+- DOI: https://doi.org/10.5709/acp-0302-0
+- Tam metin: https://pmc.ncbi.nlm.nih.gov/articles/PMC7594016/
+
+### 3. Zhai et al. (2026)
+
+Zhai, K., Guo, Y., & Wang, L. (2026). The Influence of Short-Video Usage on Prospective Memory Under Different Cue Type Conditions. *Behavioral Sciences, 16*(6), 904.
+
+- DOI: https://doi.org/10.3390/bs16060904
+- Tam metin: https://www.mdpi.com/2076-328X/16/6/904
+
+### 4. Chiossi et al. (2024) – Araştırma Veri Seti
+
+Chiossi, F., Haliburton, L., Ou, C., Butz, A., & Schmidt, A. (2024). Dataset for Short-Form Videos Degrade Our Capacity to Retain Intentions: Effect of Context Switching On Prospective Memory. *DaRUS Research Data Repository*, Version 1.0.
+
+- DOI: https://doi.org/10.18419/DARUS-3327
+- Veri seti: https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-3327
